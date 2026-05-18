@@ -55,20 +55,14 @@ for (let i = 1; i <= n; i++) {
 let empty = []
 for (let num = 2; num <= 100; num++) {
 
-    // თავიდან ვვარაუდობთ,
-    // რომ რიცხვი მარტივია
     let isPrime = true;
 
 
-    // ვამოწმებთ რიცხვი
-    // იყოფა თუ არა სხვა რიცხვებზე
     for (let i = 2; i < num; i++) {
 
-        // თუ ნაშთი 0-ია
-        // ესეიგი იყოფა
+        
         if (num % i === 0) {
 
-            // მაშასადამე prime აღარ არის
             isPrime = false;
 
       
@@ -95,19 +89,18 @@ for (let num = 2; num <= 100; num++) {
 // ****
 console.log("დავალება 4 :")
 let x = 4;
-
-
-// გარეთა loop -> სტრიქონები
+let result = '';
+ 
 for (let i = 1; i <= x; i++) {
-
-    let stars = '';
-
+ 
     for (let j = 1; j <= x; j++) {
-        stars += '*'
+        result += '*';
     }
-
-    console.log( i,stars);
-}// თუ i არ გამოვიტანე არ იბეჭდება ხაზებზე ავტომატურად .
+ 
+    result += '\n';
+}
+ 
+console.log(result);
 
 // // დავალება 5:
 // const matrix = [
@@ -124,11 +117,24 @@ for (let i = 1; i <= x; i++) {
   [7, 8, 9]
  ];
 
+ let max=matrix[0][0]
+
+ for (let i=0; i<matrix.length;i++){
+
+    for (let j=0 ;j<matrix[i].length;j++){
+     if (matrix[i][j]>max){
+        max= matrix[i][j]
+     }
+     
+    }
+    
+ }
+console.log(max)
 console.log("დავალება 5 :")
 
 let sumArr=0  //აქ შევინახე სრული ჯამი მატრიცის 
 
-let maxSum = 0  // აქ შევინახე ყველაზე დიდი ჯამი
+
 
 // გადავუაროთ რიგებს
 for(let i = 0; i < matrix.length; i++) {
@@ -139,25 +145,15 @@ for(let i = 0; i < matrix.length; i++) {
     for(let j = 0; j < matrix[i].length; j++) {
 
         // ვუმატებთ ელემენტს ჯამში
-        sum += matrix[i][j]
+
         sumArr+=matrix[i][j]
 
     }
 
-
-    if(sum > maxSum) {
-
-        maxSum = sum
-
-    }
-
-    console.log("i-ს ჯამი:", sum)
-   
-
 }
 
 // საბოლოოდ ყველაზე დიდი ჯამი
-console.log("მაქსიმალური i-ის ჯამი:", maxSum)
+
 console.log("მატრიცის ჯამი:",sumArr)
 
 //დავალება 6:
